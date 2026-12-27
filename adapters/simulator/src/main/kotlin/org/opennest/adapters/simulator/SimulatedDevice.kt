@@ -36,6 +36,8 @@ class SimulatedDevice(
         profile.hardwareRevisions?.firstOrNull(),
         profile.firmwareVersions?.firstOrNull(),
     ),
+    /** Emissioni già fatte: un dispositivo vero non riparte da zero quando si riavvia il telefono. */
+    startSequence: Long = 0,
 ) {
     private val lock = Any()
     private val signalByCharacteristic = profile.capabilities.keys.associateBy(SimulatorProtocol::characteristicOf)
@@ -43,10 +45,11 @@ class SimulatedDevice(
     private val sensorFaults = mutableSetOf<PhysicalSignal>()
     private val readFailures = mutableMapOf<CharacteristicRef, GattFailure>()
     private var epoch = 1
-    private var sequence = 0L
+    private var sequence = startSequence
     private var link: Link? = null
 
     init {
+        require(startSequence in 0..<SimulatorProtocol.MAX_SEQUENCE) { "startSequence non rappresentabile nel protocollo" }
         // Prima di ogni comando lo stato del primario non è noto: UNKNOWN, non «vuoto».
         listOf(
             SignalValue.SeatLoad(LoadState.UNKNOWN),

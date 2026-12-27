@@ -30,6 +30,8 @@ internal object SimulatorProtocol {
     const val SERVICE_UUID = "0e570000-51b0-4d0c-9a5e-0be27e57da7a"
     val INFO = CharacteristicRef(SERVICE_UUID, "0e570001-51b0-4d0c-9a5e-0be27e57da7a")
 
+    const val MAX_SEQUENCE = 0xFFFF_FFFFL
+
     private const val FORMAT_COUNTED = 1
     private const val FORMAT_PLAIN = 2
     private const val STATUS_OK = 0

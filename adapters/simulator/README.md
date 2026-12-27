@@ -48,7 +48,7 @@ Trama (interi big-endian senza segno):
 | valore | 1 o 2 | carico: `0` non determinato, `1` nessun carico, `2` carico; clip: `0` non determinato, `1` aperta, `2` chiusa; allarme: `0`/`1`; batteria: in esaurimento `0`/`1`, poi percentuale (`255` = assente) |
 | controllo | 1 | XOR dei byte precedenti, valore iniziale `0x5A` |
 
-- Ogni lettura e ogni notifica è una nuova emissione: la sequenza avanza anche se il valore non cambia. Il contatore è unico per tutti i segnali; al riavvio (`restart()`) riparte e l'epoca cambia.
+- Ogni lettura e ogni notifica è una nuova emissione: la sequenza avanza anche se il valore non cambia. Il contatore è unico per tutti i segnali; al riavvio (`restart()`) riparte e l'epoca cambia. `startSequence` crea un dispositivo già usato, per esempio dopo un riavvio del telefono: stessa epoca, contatore che prosegue.
 - `dedupKey = "<epoca>:<sequenza>"`. Senza contatore `deviceSequence`, `deviceEpoch` e `dedupKey` sono `null`.
 
 ## Comportamento dell'adattatore

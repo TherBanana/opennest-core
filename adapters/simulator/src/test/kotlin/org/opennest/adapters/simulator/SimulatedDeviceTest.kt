@@ -13,6 +13,7 @@ import org.opennest.core.api.PhysicalSignal
 import org.opennest.core.api.WriteMode
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
 
@@ -60,6 +61,22 @@ class SimulatedDeviceTest {
             GattResult.Failed(GattFailure.NOT_PERMITTED, null),
             link.write(clip, byteArrayOf(), WriteMode.WITHOUT_RESPONSE),
         )
+    }
+
+    @Test
+    fun `a device already in use goes on counting in the same epoch`() = runTest {
+        val pad = SimulatorProfiles.pad(variant())
+        suspend fun counter(device: SimulatedDevice): FrameCounter? {
+            val read = assertIs<GattResult.Ok<ByteArray>>(device.connect().read(seat))
+            return SimulatorProtocol.decode(PhysicalSignal.SEAT_OCCUPANCY, read.value, counted = true)?.counter
+        }
+        assertEquals(FrameCounter(1, 1), counter(SimulatedDevice(pad)))
+        val used = SimulatedDevice(pad, startSequence = 3_000_000_000)
+        assertEquals(FrameCounter(1, 3_000_000_001), counter(used))
+        used.restart()
+        assertEquals(FrameCounter(2, 1), counter(used))
+        assertFailsWith<IllegalArgumentException> { SimulatedDevice(pad, startSequence = -1) }
+        assertFailsWith<IllegalArgumentException> { SimulatedDevice(pad, startSequence = 0xFFFF_FFFF) }
     }
 
     @Test
