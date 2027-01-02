@@ -37,6 +37,10 @@ Segnalazioni, idee e contributi sono benvenuti: leggi [CONTRIBUTING.md](CONTRIBU
 
 Versioni [SemVer](https://semver.org/lang/it/) `0.x`. Il [CHANGELOG](CHANGELOG.md) è generato automaticamente dai Conventional Commits; i rilasci li decide il curatore ([RELEASING.md](RELEASING.md)).
 
+## Sostieni il progetto
+
+Se questo progetto ti è utile, puoi sostenerlo con [GitHub Sponsors](https://github.com/sponsors/TherBanana). È del tutto facoltativo.
+
 ## Licenza
 
 [Apache-2.0](LICENSE).
